@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hangman</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-wrap">
+  <h1>Hangman</h1>
+
+  <div class="status-bar">
+    <div>Wrong: <span id="wrong-count">0</span> / 6</div>
+    <div>Score: <span id="score">0</span></div>
+  </div>
+
+  <div class="main-area">
+    <svg id="gallows-canvas" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- Gallows structure -->
+      <line x1="20"  y1="210" x2="200" y2="210" stroke="#5a5040" stroke-width="3" stroke-linecap="round"/>
+      <line x1="60"  y1="210" x2="60"  y2="20"  stroke="#5a5040" stroke-width="3" stroke-linecap="round"/>
+      <line x1="60"  y1="20"  x2="140" y2="20"  stroke="#5a5040" stroke-width="3" stroke-linecap="round"/>
+      <line x1="140" y1="20"  x2="140" y2="45"  stroke="#5a5040" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Body parts (shown one by one as wrong guesses accumulate) -->
+      <circle id="p-head" cx="140" cy="63" r="18"  fill="none" stroke="#c8b89a" stroke-width="2.5" opacity="0"/>
+      <line   id="p-body" x1="140" y1="81"  x2="140" y2="140" stroke="#c8b89a" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+      <line   id="p-larm" x1="140" y1="100" x2="112" y2="125" stroke="#c8b89a" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+      <line   id="p-rarm" x1="140" y1="100" x2="168" y2="125" stroke="#c8b89a" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+      <line   id="p-lleg" x1="140" y1="140" x2="112" y2="175" stroke="#c8b89a" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+      <line   id="p-rleg" x1="140" y1="140" x2="168" y2="175" stroke="#c8b89a" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+    </svg>
+
+    <div class="wrong-letters" id="wrong-letters"></div>
+  </div>
+
+  <div class="hint-line"  id="hint-line"></div>
+  <div class="word-display" id="word-display"></div>
+  <div class="message"    id="message"></div>
+
+  <div class="keyboard" id="keyboard">
+    <div class="key-row" id="row1"></div>
+    <div class="key-row" id="row2"></div>
+    <div class="key-row" id="row3"></div>
+  </div>
+
+  <button class="new-game-btn" onclick="startGame()">New Game</button>
+</div>
+
+
+<script src="script.js" defer></script>
+</body>
+</html>
